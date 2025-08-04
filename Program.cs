@@ -5,8 +5,10 @@ class Program {
 	public static void Main(string[] args)
 	{
    		Console.WriteLine("*************** EJERCICIOS INTRODUCCION A POO ***************");
-		// EncapsulamientoEjercicio_01(); // Comentado para enfocarnos en el ejercicio 2
+		EncapsulamientoEjercicio_01();
+        HerenciaEjercicio_01(); // Pruebas para las clases derivadas Gerente y Desarrollador
 		EncapsulamientoEjercicio_02();
+		EncapsulamientoEjercicio_03();
    		Console.WriteLine("*************** EJERCICIOS INTRODUCCION A POO ***************");
 	}
 	private static void EncapsulamientoEjercicio_01()
@@ -70,14 +72,77 @@ class Program {
 		
 		// Caso 6: Segundo retiro válido (no excede el límite restante)
 		Console.WriteLine("\n** Caso 6: Segundo retiro válido **");
-		miCuenta.Retiro(1000); // Límite restante: 3000 - 1500 = 1500. Esto es válido.
+		miCuenta.Retiro(1000);  
 		Console.WriteLine($"Saldo actual: GTQ{miCuenta.SaldoActual}");
 
 		// Caso 7: Tercer retiro que excede el límite diario restante
 		Console.WriteLine("\n** Caso 7: Tercer retiro que excede límite **");
-		miCuenta.Retiro(600); // Límite restante: 1500 - 1000 = 500. Esto debe fallar.
+		miCuenta.Retiro(600);  
 		Console.WriteLine($"Saldo actual: GTQ{miCuenta.SaldoActual}");
 
 		Console.WriteLine("\n--- Fin de la prueba ---");
 	}
+
+	private static void EncapsulamientoEjercicio_03()
+	{
+		Console.WriteLine("\n--- Probando la clase E3_vehiculo ---");
+		E3_vehiculo miVehiculo = new E3_vehiculo();
+
+		// Caso 1: Verificar estado inicial
+		Console.WriteLine("\n** Caso 1: Estado inicial del vehículo **");
+		Console.WriteLine($"El vehículo está encendido: {miVehiculo.Encendido}");
+
+		// Caso 2: Encender el vehículo
+		Console.WriteLine("\n** Caso 2: Encendiendo el vehículo **");
+		miVehiculo.Encender();
+		Console.WriteLine($"El vehículo está encendido: {miVehiculo.Encendido}");
+
+		// Caso 3: Apagar el vehículo
+		Console.WriteLine("\n** Caso 3: Apagando el vehículo **");
+		miVehiculo.Apagar();
+		Console.WriteLine($"El vehículo está encendido: {miVehiculo.Encendido}");
+
+		// Caso 4: Intentar apagar un vehículo ya apagado
+		Console.WriteLine("\n** Caso 4: Intentando apagar un vehículo ya apagado **");
+		miVehiculo.Apagar();
+		Console.WriteLine($"El vehículo está encendido: {miVehiculo.Encendido}");
+
+		Console.WriteLine("\n--- Fin de la prueba ---");
+	}
+	private static void HerenciaEjercicio_01()
+    {
+        Console.WriteLine("\n--- Probando las clases E2_01_gerente y E2_02_desarrollador ---");
+
+        // --- Pruebas para la clase Gerente ---
+        Console.WriteLine("\n** Probando la clase Gerente **");
+        E2_01_gerente gerente = new E2_01_gerente();
+        gerente.Nombre = "Ana Fuentes";
+        gerente.Salario = 85000;
+        Console.WriteLine($"Gerente creado: {gerente.Nombre} con salario de {gerente.Salario}");
+
+        // Caso 1: Tomar una decisión válida
+        Console.WriteLine("\n* Caso 1: Tomando una decisión válida *");
+        gerente.TomarDesision("Contratar nuevo personal para el equipo de ventas.");
+
+        // Caso 2: Intentar tomar una decisión vacía
+        Console.WriteLine("\n* Caso 2: Intentando tomar una decisión inválida (vacía) *");
+        gerente.TomarDesision("   ");  
+
+        // --- Pruebas para la clase Desarrollador ---
+        Console.WriteLine("\n** Probando la clase Desarrollador **");
+        E2_02_desarrollador desarrollador = new E2_02_desarrollador();
+        desarrollador.Nombre = "Carlos Ramírez";
+        desarrollador.Salario = 60000;
+        Console.WriteLine($"Desarrollador creado: {desarrollador.Nombre} con salario de {desarrollador.Salario}");
+
+        // Caso 3: Asignar un proyecto válido
+        Console.WriteLine("\n* Caso 3: Asignando un proyecto válido *");
+        desarrollador.Programar("Módulo de autenticación de usuarios.");
+
+        // Caso 4: Intentar asignar un proyecto inválido
+        Console.WriteLine("\n* Caso 4: Intentando asignar un proyecto inválido (nulo o vacío) *");
+        desarrollador.Programar("");
+
+        Console.WriteLine("\n--- Fin de la prueba de Herencia ---");
+    }
 }
