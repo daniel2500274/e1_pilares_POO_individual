@@ -1,7 +1,7 @@
 namespace e1_pilares_POO_individual.Clases_ejercicio01_encapsulamiento;
 public class E2_cuentaMonetaria
 {
-    private double _saldo = 0.00;
+    protected double _saldo = 0.00;
     private double _limiteRetiroDiario = 3000.00;
 
     public void Deposito(double value)

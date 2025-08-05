@@ -8,7 +8,9 @@ class Program {
 		EncapsulamientoEjercicio_01();
         HerenciaEjercicio_01(); // Pruebas para las clases derivadas Gerente y Desarrollador
 		EncapsulamientoEjercicio_02();
+		HerenciaEjercicio_02();
 		EncapsulamientoEjercicio_03();
+		HerenciaEjercicio_03();
    		Console.WriteLine("*************** EJERCICIOS INTRODUCCION A POO ***************");
 	}
 	private static void EncapsulamientoEjercicio_01()
@@ -145,4 +147,90 @@ class Program {
 
         Console.WriteLine("\n--- Fin de la prueba de Herencia ---");
     }
+	private static void HerenciaEjercicio_03()
+	{
+    Console.WriteLine("\n--- Probando las clases Automovil y Motocicleta ---");
+
+    // --- Pruebas para la clase Automovil ---
+    Console.WriteLine("\n** Probando la clase Automovil **");
+    Automovil miAutomovil = new Automovil();
+
+    // Caso 1: Avanzar con velocidad válida
+    Console.WriteLine("\n* Caso 1: Avanzar con velocidad válida *");
+    miAutomovil.Avanzar(60);
+
+    // Caso 2: Intentar avanzar con velocidad inválida
+    Console.WriteLine("\n* Caso 2: Intentar avanzar con velocidad inválida *");
+    miAutomovil.Avanzar(-10);
+
+    // Caso 3: Encender la radio sin emisora
+    Console.WriteLine("\n* Caso 3: Encender la radio sin emisora *");
+    miAutomovil.EncencerRadio();
+
+    // Caso 4: Encender la radio con emisora válida
+    Console.WriteLine("\n* Caso 4: Encender la radio con emisora válida *");
+    miAutomovil.EncencerRadio(985);
+
+    // Caso 5: Intentar encender la radio con emisora inválida
+    Console.WriteLine("\n* Caso 5: Intentar encender la radio con emisora inválida *");
+    miAutomovil.EncencerRadio(-1);
+
+    // --- Pruebas para la clase Motocicleta ---
+    Console.WriteLine("\n** Probando la clase Motocicleta **");
+    Motocicleta miMotocicleta = new Motocicleta();
+
+    // Caso 6: Avanzar con velocidad válida
+    Console.WriteLine("\n* Caso 6: Avanzar con velocidad válida *");
+    miMotocicleta.Avanzar(45);
+
+    // Caso 7: Intentar avanzar con velocidad inválida
+    Console.WriteLine("\n* Caso 7: Intentar avanzar con velocidad inválida *");
+    miMotocicleta.Avanzar(0);
+
+    // Caso 8: Hacer un caballito
+    Console.WriteLine("\n* Caso 8: Hacer un caballito *");
+    miMotocicleta.HacerCaballito();
+
+    Console.WriteLine("\n--- Fin de la prueba de Herencia ---");
+	}
+	private static void HerenciaEjercicio_02()
+	{
+		Console.WriteLine("\n--- Probando las clases de Cuentas Derivadas ---");
+
+		// --- Pruebas para la clase Ahorros ---
+		Console.WriteLine("\n** Probando la cuenta de Ahorros **");
+		E3_03_ahorros cuentaAhorros = new E3_03_ahorros();
+		
+		// Caso 1: Depósito y cálculo de interés
+		Console.WriteLine("\n* Caso 1: Depósito y cálculo de interés en cuenta de ahorros *");
+		cuentaAhorros.Deposito(10000);
+		Console.WriteLine($"Saldo antes de interés: GTQ{cuentaAhorros.SaldoActual}");
+		cuentaAhorros.CalcularInteres();
+		Console.WriteLine($"Saldo después de interés (5%): GTQ{Math.Round(cuentaAhorros.SaldoActual, 2)}");
+
+		// Caso 2: Retiro
+		Console.WriteLine("\n* Caso 2: Retiro de cuenta de ahorros *");
+		cuentaAhorros.Retiro(2000);
+		Console.WriteLine($"Saldo actual: GTQ{Math.Round(cuentaAhorros.SaldoActual, 2)}");
+
+
+		// --- Pruebas para la clase Cuenta Corriente ---
+		Console.WriteLine("\n** Probando la Cuenta Corriente **");
+		E3_03_cta_corriente cuentaCorriente = new E3_03_cta_corriente();
+
+		// Caso 3: Depósito y cálculo de interés
+		Console.WriteLine("\n* Caso 3: Depósito y cálculo de interés en cuenta corriente *");
+		cuentaCorriente.Deposito(15000);
+		Console.WriteLine($"Saldo antes de interés: GTQ{cuentaCorriente.SaldoActual}");
+		cuentaCorriente.CalcularInteres();
+		Console.WriteLine($"Saldo después de interés (7%): GTQ{Math.Round(cuentaCorriente.SaldoActual, 2)}");
+
+		// Caso 4: Retiro que excede el límite
+		Console.WriteLine("\n* Caso 4: Retiro excediendo límite en cuenta corriente *");
+		cuentaCorriente.Retiro(4000);
+		Console.WriteLine($"Saldo actual: GTQ{Math.Round(cuentaCorriente.SaldoActual, 2)}");
+
+		Console.WriteLine("\n--- Fin de la prueba de Cuentas ---");
+	}
+
 }
